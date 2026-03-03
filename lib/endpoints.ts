@@ -37,7 +37,7 @@ export const ENDPOINTS: EndpointConfig[] = [
   {
     id: "ig-profile", platform: "instagram", label: "Profile Lookup",
     description: "Fetch profile metadata",
-    apiPath: "instagram/profile", backendPath: "/api/scrape/profile",
+    apiPath: "profile", backendPath: "/api/scrape/profile",
     fields: [
       { name: "username", label: "Username", type: "text", required: true, placeholder: "e.g. natgeo" },
       ...igAuth,
@@ -47,7 +47,7 @@ export const ENDPOINTS: EndpointConfig[] = [
   {
     id: "ig-profile-posts", platform: "instagram", label: "Profile Posts",
     description: "Fetch posts from a profile",
-    apiPath: "instagram/profile/posts", backendPath: "/api/scrape/profile/posts",
+    apiPath: "profile/posts", backendPath: "/api/scrape/profile/posts",
     fields: [
       { name: "username", label: "Username", type: "text", required: false, placeholder: "Username or User ID" },
       { name: "user_id", label: "User ID", type: "text", required: false, placeholder: "Numeric ID" },
@@ -59,7 +59,7 @@ export const ENDPOINTS: EndpointConfig[] = [
   {
     id: "ig-post", platform: "instagram", label: "Post Details",
     description: "Fetch a single post",
-    apiPath: "instagram/post", backendPath: "/api/scrape/post",
+    apiPath: "post", backendPath: "/api/scrape/post",
     fields: [
       { name: "shortcode", label: "Shortcode", type: "text", required: false, placeholder: "e.g. CxYz123" },
       { name: "url", label: "Post URL", type: "text", required: false, placeholder: "https://instagram.com/p/..." },
@@ -70,7 +70,7 @@ export const ENDPOINTS: EndpointConfig[] = [
   {
     id: "ig-comments", platform: "instagram", label: "Post Comments",
     description: "Fetch comments on a post",
-    apiPath: "instagram/comments", backendPath: "/api/scrape/comments",
+    apiPath: "comments", backendPath: "/api/scrape/comments",
     fields: [
       { name: "shortcode", label: "Shortcode", type: "text", required: false, placeholder: "e.g. CxYz123" },
       { name: "url", label: "Post URL", type: "text", required: false, placeholder: "https://instagram.com/p/..." },
@@ -82,7 +82,7 @@ export const ENDPOINTS: EndpointConfig[] = [
   {
     id: "ig-hashtag", platform: "instagram", label: "Hashtag",
     description: "Fetch hashtag data and posts",
-    apiPath: "instagram/hashtag", backendPath: "/api/scrape/hashtag",
+    apiPath: "hashtag", backendPath: "/api/scrape/hashtag",
     fields: [
       { name: "tag", label: "Hashtag", type: "text", required: true, placeholder: "e.g. travel" },
       { name: "count", label: "Count", type: "number", required: false, defaultValue: 12, min: 1, max: 50 },
@@ -93,7 +93,7 @@ export const ENDPOINTS: EndpointConfig[] = [
   {
     id: "ig-hashtag-search", platform: "instagram", label: "Search Hashtags",
     description: "Search hashtags by keyword",
-    apiPath: "instagram/hashtag/search", backendPath: "/api/scrape/hashtag/search",
+    apiPath: "hashtag/search", backendPath: "/api/scrape/hashtag/search",
     fields: [
       { name: "query", label: "Query", type: "text", required: true, placeholder: "e.g. food" },
       ...igAuth,
@@ -103,7 +103,7 @@ export const ENDPOINTS: EndpointConfig[] = [
   {
     id: "ig-place", platform: "instagram", label: "Place / Location",
     description: "Fetch location data and posts",
-    apiPath: "instagram/place", backendPath: "/api/scrape/place",
+    apiPath: "place", backendPath: "/api/scrape/place",
     fields: [
       { name: "place_id", label: "Place ID", type: "text", required: true, placeholder: "Numeric place ID" },
       { name: "count", label: "Count", type: "number", required: false, defaultValue: 12, min: 1, max: 50 },
@@ -114,7 +114,7 @@ export const ENDPOINTS: EndpointConfig[] = [
   {
     id: "ig-place-search", platform: "instagram", label: "Search Places",
     description: "Search locations by keyword",
-    apiPath: "instagram/place/search", backendPath: "/api/scrape/place/search",
+    apiPath: "place/search", backendPath: "/api/scrape/place/search",
     fields: [
       { name: "query", label: "Query", type: "text", required: true, placeholder: "e.g. New York" },
       ...igAuth,
